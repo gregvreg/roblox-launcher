@@ -35,10 +35,20 @@ jobs:
           cargo test --release --locked
           cargo build --release --locked
 
+      - name: Construire l'installateur
+        if: steps.v.outputs.skip != 'true'
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          & $iscc "/DAppVersion=$("${{ steps.v.outputs.tag }}".TrimStart('v'))" installer\setup.iss
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+
       - name: Publier la release
         if: steps.v.outputs.skip != 'true'
         shell: bash
         run: |
           tag="${{ steps.v.outputs.tag }}"
           cp target/release/roblox-launcher.exe "roblox-launcher-$tag.exe"
-          gh release create "$tag" "roblox-launcher-$tag.exe" --target "$GITHUB_SHA" --title "Roblox Launcher $tag" --generate-notes
+          # Nom fixe : le bouton « Mise à jour » de l'app télécharge exactement ce fichier.
+          gh release create "$tag" "roblox-launcher-$tag.exe" target/release/roblox-launcher-setup.exe --target "$GITHUB_SHA" --title "Roblox Launcher $tag" --generate-notes

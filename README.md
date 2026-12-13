@@ -9,11 +9,11 @@
 ![Rust](https://img.shields.io/badge/Rust-1.100-CE422B?logo=rust&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white)
 ![egui](https://img.shields.io/badge/UI-egui-4B7BEC)
-![Installation](https://img.shields.io/badge/installation-aucune-2EA44F)
+![Installation](https://img.shields.io/badge/installateur-Windows-2EA44F)
 
 [📥 Télécharger](../../releases/latest) · [✨ Fonctions](#-fonctions) · [🚀 Utilisation](#-utilisation) · [🔐 Sécurité](#-sécurité)
 
-<img src="assets/screenshot.png" width="420" alt="Fenêtre du launcher : liste de jeux avec boutons Jouer, case Multi-instance et choix du compte">
+<img src="assets/screenshot.png" width="720" alt="Fenêtre du launcher : tableau de bord sombre avec statistiques, favoris en pilules colorées et boutons Jouer">
 
 </div>
 
@@ -28,13 +28,19 @@
 | 🪟 | **Multi-instance** | Plusieurs fenêtres Roblox ouvertes en même temps |
 | 👥 | **Choix du compte** | Lance chaque jeu avec le compte de ton choix |
 | 🔒 | **Comptes chiffrés** | Cookies protégés par ta session Windows (DPAPI) |
+| 🔄 | **Mises à jour** | Bouton dans les Paramètres, installateur Windows |
 | ⌨️ | **Ligne de commande** | Toutes les actions marchent aussi sans la fenêtre |
 
 ## 📥 Installation
 
 1. Va dans [**Releases**](../../releases/latest).
-2. Télécharge `roblox-launcher-vX.Y.Z.exe`.
-3. Double-clique dessus. Pas d'installation, un seul fichier.
+2. Télécharge **`roblox-launcher-setup.exe`** et lance-le (pas besoin d'être administrateur).
+3. Le launcher s'ouvre ; il est aussi dans le menu Démarrer.
+
+Version portable : `roblox-launcher-vX.Y.Z.exe`, un seul fichier à double-cliquer.
+
+### 🔄 Mises à jour
+**Paramètres** → **Rechercher une mise à jour** → **Installer**. L'app télécharge le nouvel installateur, se ferme et se relance à jour. Un point rouge sur ⚙ signale une nouvelle version.
 
 > [!NOTE]
 > Il faut que **Roblox** soit déjà installé (version du site roblox.com).
@@ -46,7 +52,7 @@ Dans **Ajouter un jeu**, colle l'ID ou le lien de la page du jeu, donne-lui un n
 
 ### 🪟 Plusieurs Roblox en même temps
 1. Ferme tous les Roblox ouverts.
-2. Coche **Multi-instance**.
+2. Clique sur **Multi-instance : OFF** en haut (il passe à ON).
 3. Clique sur **Jouer** autant de fois que tu veux.
 
 > [!IMPORTANT]
@@ -55,8 +61,8 @@ Dans **Ajouter un jeu**, colle l'ID ou le lien de la page du jeu, donne-lui un n
 ### 👥 Jouer avec un autre compte
 1. Connecte-toi au compte sur roblox.com dans ton navigateur.
 2. `F12` → **Application** → **Cookies** → `roblox.com` → copie la valeur de `.ROBLOSECURITY`.
-3. Dans le launcher : **Ajouter un compte** → un nom + le cookie → **Ajouter le compte**.
-4. Choisis le compte dans le menu **Compte**, puis **Jouer**.
+3. Onglet ☻ **Comptes** → **Ajouter un compte** → un nom + le cookie → **Ajouter le compte**.
+4. Clique **Utiliser** sur ce compte (ou choisis-le dans le menu **Compte** en haut), puis **Jouer**.
 
 > [!TIP]
 > Ne clique pas sur « Se déconnecter » sur le site après avoir copié le cookie : ça l'invalide. Efface plutôt les cookies du navigateur.

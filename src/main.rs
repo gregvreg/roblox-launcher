@@ -1,3 +1,6 @@
+// Pas de fenêtre console au double-clic ; la ligne de commande se rattache à celle du terminal (voir main).
+#![windows_subsystem = "windows"]
+
 use std::{
     env, fs,
     path::{Path, PathBuf},
@@ -5,6 +8,7 @@ use std::{
 
 mod gui;
 mod roblox;
+mod update;
 
 const USAGE: &str = "usage:
   roblox-launcher                     ouvre la fenêtre
@@ -109,6 +113,10 @@ fn run(args: &[String]) -> Result<(), String> {
 
 fn main() {
     let args: Vec<String> = env::args().skip(1).collect();
+    if !args.is_empty() {
+        // Sans ça, println!/eprintln! n'afficheraient rien quand on tape une commande dans un terminal.
+        unsafe { windows_sys::Win32::System::Console::AttachConsole(windows_sys::Win32::System::Console::ATTACH_PARENT_PROCESS) };
+    }
     if let Err(e) = run(&args) {
         eprintln!("{e}");
         std::process::exit(1);
