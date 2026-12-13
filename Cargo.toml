@@ -1,0 +1,9 @@
+[package]
+name = "roblox-launcher"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+eframe = "0.38.0"
+ureq = "3.6.0"
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_System_Threading", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
