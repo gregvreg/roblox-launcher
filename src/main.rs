@@ -22,7 +22,9 @@ pub fn favs_path() -> Result<PathBuf, String> {
 
 // Format : une ligne "placeId<TAB>nom" par favori ; les lignes invalides sont ignorées.
 fn parse(text: &str) -> Favs {
-    text.lines()
+    // Le Bloc-notes et PowerShell peuvent ajouter un BOM UTF-8 qui casserait la 1re ligne.
+    text.trim_start_matches('\u{feff}')
+        .lines()
         .filter_map(|l| {
             let (id, name) = l.split_once('\t')?;
             Some((id.trim().parse().ok()?, name.trim().to_string()))
@@ -122,6 +124,7 @@ mod tests {
         let favs: Favs = vec![(920587237, "Adopt Me".into()), (2753915549, "Blox Fruits".into())];
         let parsed = parse(&(serialize(&favs) + "ligne cassée\nabc\tx\n"));
         assert_eq!(parsed, favs);
+        assert_eq!(parse(&format!("\u{feff}{}", serialize(&favs))), favs);
         assert_eq!(find(&parsed, "blox fruits"), Some(2753915549));
         assert_eq!(find(&parsed, "123"), Some(123));
         assert_eq!(find(&parsed, "inconnu"), None);
